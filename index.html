@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anime Filler List Cutout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="main.css" />
+    <script type="module" src="main.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <h1>Anime Filler List Cutout</h1>
+        <p class="lede">
+          Paste in a table of episodes marked canon or not and have it cutout only the section of episodes your interested in from a bigger sheet of episodes, then re-number them starting from 1 (keeping the original in a tooltip).
+        </p>
+      </header>
+
+      <main class="panel" aria-live="polite">
+        <section class="panel__inputs" aria-label="Episode controls">
+          <ol class="steps" aria-label="Workflow">
+            <li>Highlight, copy, and paste in a whole table (all the rows but not the header). It needs to have 3 columns in this order "Episode Number", Episode Name", and "Cannon or Not". A site that already does this is <a class="md-link" href="https://www.animefillerlist.com/">animefillerlist.com</a> but it could be from anywhere even a spreadsheet.</li>
+            <li>(Optional) Tell it what episode your starting on, such as the first episode of that season. While the first episode is 1, the list may show a completely different number like 119. Enter the number the list shows for your starting point.</li>
+            <li>(Optional) Last tell it the number of episodes in total.</li>
+          </ol>
+
+          <div class="field">
+            <div class="field__label-row">
+              <label class="field__label" for="raw-table">Step 1 · Table paste</label>
+              <div class="save-slot-buttons" role="group" aria-label="Save slots">
+                <button type="button" class="save-slot-button is-active" data-slot-index="0" aria-pressed="true">File 1</button>
+                <button type="button" class="save-slot-button" data-slot-index="1" aria-pressed="false">File 2</button>
+                <button type="button" class="save-slot-button" data-slot-index="2" aria-pressed="false">File 3</button>
+              </div>
+            </div>
+            <textarea
+              id="raw-table"
+              name="raw-table"
+              rows="8"
+              placeholder="Paste in the table rows described above in step 1."
+            ></textarea>
+          </div>
+
+          <div class="field-grid">
+            <label class="field-inline" for="episode-step">
+              <span class="field__label">Step 2 · Episode 1</span>
+              <input
+                class="episode-number"
+                id="episode-step"
+                type="number"
+                name="episode-step"
+                min="1"
+                value="1"
+              />
+            </label>
+
+            <label class="field-inline" for="max-episodes">
+              <span class="field__label">Step 3 · Max episodes</span>
+              <input
+                class="episode-number"
+                id="max-episodes"
+                type="number"
+                name="max-episodes"
+                min="1"
+                placeholder="Unlimited"
+              />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel__output" aria-live="polite" aria-label="Filtered episodes">
+          <div class="empty-state" data-empty>
+            <h2>Waiting for table rows...</h2>
+            <p>Paste in the table rows described in step 1 into the box to have the results show here.</p>
+          </div>
+          <div id="episode-output"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

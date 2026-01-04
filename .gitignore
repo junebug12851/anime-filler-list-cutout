@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+bower_components/
+
+# Build outputs
+build/
+dist/
+.tmp/
+coverage/
+*.log
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# IDE/editor metadata
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Lockfiles (generated per developer preference)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
